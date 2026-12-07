@@ -40,3 +40,14 @@ def test_organization_domains_delete() -> None:
         domain_id="domain_id",
     )
     verify_request_count(test_id, "DELETE", "/domains/domain_id", None, 1)
+
+
+def test_organization_domains_update() -> None:
+    """Test update endpoint with WireMock"""
+    test_id = "organization.domains.update.0"
+    client = get_client(test_id)
+    client.organization.domains.update(
+        domain_id="domain_id",
+        use_for_organization_discovery=True,
+    )
+    verify_request_count(test_id, "PATCH", "/domains/domain_id", None, 1)

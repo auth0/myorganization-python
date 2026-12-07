@@ -17,6 +17,10 @@ from .....errors.too_many_requests_error import TooManyRequestsError
 from .....errors.unauthorized_error import UnauthorizedError
 from .....types.create_idp_provisioning_scim_token_response_content import CreateIdpProvisioningScimTokenResponseContent
 from .....types.error_response_content import ErrorResponseContent
+from .....types.get_idp_provisioning_scim_token_response_content import GetIdpProvisioningScimTokenResponseContent
+from .....types.identity_providers_config_provisioning_configuration_scim_tokens_scopes_enum import (
+    IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum,
+)
 from .....types.idp_id import IdpId
 from .....types.idp_provisioning_scim_token_id import IdpProvisioningScimTokenId
 from .....types.list_idp_provisioning_scim_tokens_response_content import ListIdpProvisioningScimTokensResponseContent
@@ -132,6 +136,9 @@ class RawScimTokensClient:
         idp_id: IdpId,
         *,
         token_lifetime: typing.Optional[int] = OMIT,
+        scopes: typing.Optional[
+            typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateIdpProvisioningScimTokenResponseContent]:
         """
@@ -142,7 +149,10 @@ class RawScimTokensClient:
         idp_id : IdpId
 
         token_lifetime : typing.Optional[int]
-            Lifetime of the token in seconds. Do not set for non-expiring tokens.
+            Lifetime of the token in seconds. If omitted, the connection profile's default expiry applies, or its maximum allowed expiry if no default is set; if neither is set, the token does not expire. Set to null for a non-expiring token; this is rejected if the connection profile sets a maximum allowed expiry.
+
+        scopes : typing.Optional[typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]]
+            The scopes of the token. Must be a subset of the scopes allowed by the connection profile. Defaults to all the scopes allowed by the connection profile.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -157,6 +167,7 @@ class RawScimTokensClient:
             method="POST",
             json={
                 "token_lifetime": token_lifetime,
+                "scopes": scopes,
             },
             headers={
                 "content-type": "application/json",
@@ -170,6 +181,109 @@ class RawScimTokensClient:
                     CreateIdpProvisioningScimTokenResponseContent,
                     parse_obj_as(
                         type_=CreateIdpProvisioningScimTokenResponseContent,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get(
+        self,
+        idp_id: IdpId,
+        idp_scim_token_id: IdpProvisioningScimTokenId,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[GetIdpProvisioningScimTokenResponseContent]:
+        """
+        Retrieve the metadata of a SCIM token specified by token ID for the Provisioning Configuration of an Identity Provider specified by ID for this Organization. The token value is never returned.
+
+        Parameters
+        ----------
+        idp_id : IdpId
+
+        idp_scim_token_id : IdpProvisioningScimTokenId
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetIdpProvisioningScimTokenResponseContent]
+            Provisioning SCIM token metadata successfully retrieved.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"identity-providers/{encode_path_param(idp_id)}/provisioning/scim-tokens/{encode_path_param(idp_scim_token_id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetIdpProvisioningScimTokenResponseContent,
+                    parse_obj_as(
+                        type_=GetIdpProvisioningScimTokenResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -440,6 +554,9 @@ class AsyncRawScimTokensClient:
         idp_id: IdpId,
         *,
         token_lifetime: typing.Optional[int] = OMIT,
+        scopes: typing.Optional[
+            typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateIdpProvisioningScimTokenResponseContent]:
         """
@@ -450,7 +567,10 @@ class AsyncRawScimTokensClient:
         idp_id : IdpId
 
         token_lifetime : typing.Optional[int]
-            Lifetime of the token in seconds. Do not set for non-expiring tokens.
+            Lifetime of the token in seconds. If omitted, the connection profile's default expiry applies, or its maximum allowed expiry if no default is set; if neither is set, the token does not expire. Set to null for a non-expiring token; this is rejected if the connection profile sets a maximum allowed expiry.
+
+        scopes : typing.Optional[typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]]
+            The scopes of the token. Must be a subset of the scopes allowed by the connection profile. Defaults to all the scopes allowed by the connection profile.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -465,6 +585,7 @@ class AsyncRawScimTokensClient:
             method="POST",
             json={
                 "token_lifetime": token_lifetime,
+                "scopes": scopes,
             },
             headers={
                 "content-type": "application/json",
@@ -478,6 +599,109 @@ class AsyncRawScimTokensClient:
                     CreateIdpProvisioningScimTokenResponseContent,
                     parse_obj_as(
                         type_=CreateIdpProvisioningScimTokenResponseContent,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get(
+        self,
+        idp_id: IdpId,
+        idp_scim_token_id: IdpProvisioningScimTokenId,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[GetIdpProvisioningScimTokenResponseContent]:
+        """
+        Retrieve the metadata of a SCIM token specified by token ID for the Provisioning Configuration of an Identity Provider specified by ID for this Organization. The token value is never returned.
+
+        Parameters
+        ----------
+        idp_id : IdpId
+
+        idp_scim_token_id : IdpProvisioningScimTokenId
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetIdpProvisioningScimTokenResponseContent]
+            Provisioning SCIM token metadata successfully retrieved.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"identity-providers/{encode_path_param(idp_id)}/provisioning/scim-tokens/{encode_path_param(idp_scim_token_id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetIdpProvisioningScimTokenResponseContent,
+                    parse_obj_as(
+                        type_=GetIdpProvisioningScimTokenResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

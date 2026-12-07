@@ -24,6 +24,8 @@ from ...types.list_organization_domains_response_content import ListOrganization
 from ...types.org_domain import OrgDomain
 from ...types.org_domain_id import OrgDomainId
 from ...types.org_domain_name import OrgDomainName
+from ...types.org_domain_use_for_organization_discovery import OrgDomainUseForOrganizationDiscovery
+from ...types.update_organization_domain_response_content import UpdateOrganizationDomainResponseContent
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -152,7 +154,11 @@ class RawDomainsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def create(
-        self, *, domain: OrgDomainName, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        domain: OrgDomainName,
+        use_for_organization_discovery: typing.Optional[OrgDomainUseForOrganizationDiscovery] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateOrganizationDomainResponseContent]:
         """
         Create a domain for an Auth0 Organization and optionally enable Organization Discovery for members during the user login flow
@@ -160,6 +166,8 @@ class RawDomainsClient:
         Parameters
         ----------
         domain : OrgDomainName
+
+        use_for_organization_discovery : typing.Optional[OrgDomainUseForOrganizationDiscovery]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -174,6 +182,7 @@ class RawDomainsClient:
             method="POST",
             json={
                 "domain": domain,
+                "use_for_organization_discovery": use_for_organization_discovery,
             },
             headers={
                 "content-type": "application/json",
@@ -452,6 +461,117 @@ class RawDomainsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def update(
+        self,
+        domain_id: OrgDomainId,
+        *,
+        use_for_organization_discovery: bool,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[UpdateOrganizationDomainResponseContent]:
+        """
+        Update an Auth0 Organization domain. Currently only `use_for_organization_discovery` can be updated. The value must be one of the `allowed_values` configured in the Organization Template.
+
+        Parameters
+        ----------
+        domain_id : OrgDomainId
+
+        use_for_organization_discovery : bool
+            Whether the domain is used for organization discovery. Must be one of the `allowed_values` configured in the Organization Template.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UpdateOrganizationDomainResponseContent]
+            Organization domain successfully updated.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"domains/{encode_path_param(domain_id)}",
+            method="PATCH",
+            json={
+                "use_for_organization_discovery": use_for_organization_discovery,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateOrganizationDomainResponseContent,
+                    parse_obj_as(
+                        type_=UpdateOrganizationDomainResponseContent,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawDomainsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -578,7 +698,11 @@ class AsyncRawDomainsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def create(
-        self, *, domain: OrgDomainName, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        domain: OrgDomainName,
+        use_for_organization_discovery: typing.Optional[OrgDomainUseForOrganizationDiscovery] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateOrganizationDomainResponseContent]:
         """
         Create a domain for an Auth0 Organization and optionally enable Organization Discovery for members during the user login flow
@@ -586,6 +710,8 @@ class AsyncRawDomainsClient:
         Parameters
         ----------
         domain : OrgDomainName
+
+        use_for_organization_discovery : typing.Optional[OrgDomainUseForOrganizationDiscovery]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -600,6 +726,7 @@ class AsyncRawDomainsClient:
             method="POST",
             json={
                 "domain": domain,
+                "use_for_organization_discovery": use_for_organization_discovery,
             },
             headers={
                 "content-type": "application/json",
@@ -814,6 +941,117 @@ class AsyncRawDomainsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponseContent,
+                        parse_obj_as(
+                            type_=ErrorResponseContent,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update(
+        self,
+        domain_id: OrgDomainId,
+        *,
+        use_for_organization_discovery: bool,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[UpdateOrganizationDomainResponseContent]:
+        """
+        Update an Auth0 Organization domain. Currently only `use_for_organization_discovery` can be updated. The value must be one of the `allowed_values` configured in the Organization Template.
+
+        Parameters
+        ----------
+        domain_id : OrgDomainId
+
+        use_for_organization_discovery : bool
+            Whether the domain is used for organization discovery. Must be one of the `allowed_values` configured in the Organization Template.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UpdateOrganizationDomainResponseContent]
+            Organization domain successfully updated.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"domains/{encode_path_param(domain_id)}",
+            method="PATCH",
+            json={
+                "use_for_organization_discovery": use_for_organization_discovery,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateOrganizationDomainResponseContent,
+                    parse_obj_as(
+                        type_=UpdateOrganizationDomainResponseContent,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
                     headers=dict(_response.headers),

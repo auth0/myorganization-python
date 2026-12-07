@@ -10,6 +10,14 @@ from ...types.get_configuration_response_content import GetConfigurationResponse
 from .raw_client import AsyncRawConfigurationClient, RawConfigurationClient
 
 if typing.TYPE_CHECKING:
+    from .identity_provider_instructions.client import (
+        AsyncIdentityProviderInstructionsClient,
+        IdentityProviderInstructionsClient,
+    )
+    from .identity_provider_provisioning_instructions.client import (
+        AsyncIdentityProviderProvisioningInstructionsClient,
+        IdentityProviderProvisioningInstructionsClient,
+    )
     from .identity_providers.client import AsyncIdentityProvidersClient, IdentityProvidersClient
 
 
@@ -18,6 +26,10 @@ class ConfigurationClient:
         self._raw_client = RawConfigurationClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
         self._identity_providers: typing.Optional[IdentityProvidersClient] = None
+        self._identity_provider_instructions: typing.Optional[IdentityProviderInstructionsClient] = None
+        self._identity_provider_provisioning_instructions: typing.Optional[
+            IdentityProviderProvisioningInstructionsClient
+        ] = None
 
     @property
     def with_raw_response(self) -> RawConfigurationClient:
@@ -32,7 +44,7 @@ class ConfigurationClient:
 
     def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> GetConfigurationResponseContent:
         """
-        Retrieve the My Organization API configuration. Returns only the `connection_deletion_behavior` and `allowed_strategies`. Identifier attributes such as `user_attribute_profile_id` and `connection_profile_id` are not included. Cache this information, as it does not change frequently.
+        Retrieve the My Organization API configuration. Returns the `allowed_strategies`, `connection_deletion_behavior`, `organization_deletion_behavior`, and (when enabled) `third_party_client_access` settings. Identifier attributes such as `user_attribute_profile_id` and `connection_profile_id` are not included. Cache this information, as it does not change frequently.
 
         Parameters
         ----------
@@ -64,12 +76,38 @@ class ConfigurationClient:
             self._identity_providers = IdentityProvidersClient(client_wrapper=self._client_wrapper)
         return self._identity_providers
 
+    @property
+    def identity_provider_instructions(self):
+        if self._identity_provider_instructions is None:
+            from .identity_provider_instructions.client import IdentityProviderInstructionsClient  # noqa: E402
+
+            self._identity_provider_instructions = IdentityProviderInstructionsClient(
+                client_wrapper=self._client_wrapper
+            )
+        return self._identity_provider_instructions
+
+    @property
+    def identity_provider_provisioning_instructions(self):
+        if self._identity_provider_provisioning_instructions is None:
+            from .identity_provider_provisioning_instructions.client import (
+                IdentityProviderProvisioningInstructionsClient,  # noqa: E402
+            )
+
+            self._identity_provider_provisioning_instructions = IdentityProviderProvisioningInstructionsClient(
+                client_wrapper=self._client_wrapper
+            )
+        return self._identity_provider_provisioning_instructions
+
 
 class AsyncConfigurationClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._raw_client = AsyncRawConfigurationClient(client_wrapper=client_wrapper)
         self._client_wrapper = client_wrapper
         self._identity_providers: typing.Optional[AsyncIdentityProvidersClient] = None
+        self._identity_provider_instructions: typing.Optional[AsyncIdentityProviderInstructionsClient] = None
+        self._identity_provider_provisioning_instructions: typing.Optional[
+            AsyncIdentityProviderProvisioningInstructionsClient
+        ] = None
 
     @property
     def with_raw_response(self) -> AsyncRawConfigurationClient:
@@ -84,7 +122,7 @@ class AsyncConfigurationClient:
 
     async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> GetConfigurationResponseContent:
         """
-        Retrieve the My Organization API configuration. Returns only the `connection_deletion_behavior` and `allowed_strategies`. Identifier attributes such as `user_attribute_profile_id` and `connection_profile_id` are not included. Cache this information, as it does not change frequently.
+        Retrieve the My Organization API configuration. Returns the `allowed_strategies`, `connection_deletion_behavior`, `organization_deletion_behavior`, and (when enabled) `third_party_client_access` settings. Identifier attributes such as `user_attribute_profile_id` and `connection_profile_id` are not included. Cache this information, as it does not change frequently.
 
         Parameters
         ----------
@@ -123,3 +161,25 @@ class AsyncConfigurationClient:
 
             self._identity_providers = AsyncIdentityProvidersClient(client_wrapper=self._client_wrapper)
         return self._identity_providers
+
+    @property
+    def identity_provider_instructions(self):
+        if self._identity_provider_instructions is None:
+            from .identity_provider_instructions.client import AsyncIdentityProviderInstructionsClient  # noqa: E402
+
+            self._identity_provider_instructions = AsyncIdentityProviderInstructionsClient(
+                client_wrapper=self._client_wrapper
+            )
+        return self._identity_provider_instructions
+
+    @property
+    def identity_provider_provisioning_instructions(self):
+        if self._identity_provider_provisioning_instructions is None:
+            from .identity_provider_provisioning_instructions.client import (
+                AsyncIdentityProviderProvisioningInstructionsClient,  # noqa: E402
+            )
+
+            self._identity_provider_provisioning_instructions = AsyncIdentityProviderProvisioningInstructionsClient(
+                client_wrapper=self._client_wrapper
+            )
+        return self._identity_provider_provisioning_instructions

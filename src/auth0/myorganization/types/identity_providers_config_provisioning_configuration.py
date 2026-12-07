@@ -4,6 +4,9 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .identity_providers_config_provisioning_configuration_google_workspace import (
+    IdentityProvidersConfigProvisioningConfigurationGoogleWorkspace,
+)
 from .identity_providers_config_provisioning_configuration_on_login import (
     IdentityProvidersConfigProvisioningConfigurationOnLogin,
 )
@@ -19,6 +22,7 @@ class IdentityProvidersConfigProvisioningConfiguration(UniversalBaseModel):
 
     on_login: typing.Optional[IdentityProvidersConfigProvisioningConfigurationOnLogin] = None
     scim: typing.Optional[IdentityProvidersConfigProvisioningConfigurationScim] = None
+    google_workspace: typing.Optional[IdentityProvidersConfigProvisioningConfigurationGoogleWorkspace] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

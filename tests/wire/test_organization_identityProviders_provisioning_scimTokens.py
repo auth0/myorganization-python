@@ -22,6 +22,19 @@ def test_organization_identityProviders_provisioning_scimTokens_create() -> None
     verify_request_count(test_id, "POST", "/identity-providers/idp_id/provisioning/scim-tokens", None, 1)
 
 
+def test_organization_identityProviders_provisioning_scimTokens_get() -> None:
+    """Test get endpoint with WireMock"""
+    test_id = "organization.identity_providers.provisioning.scim_tokens.get.0"
+    client = get_client(test_id)
+    client.organization.identity_providers.provisioning.scim_tokens.get(
+        idp_id="idp_id",
+        idp_scim_token_id="idp_scim_token_id",
+    )
+    verify_request_count(
+        test_id, "GET", "/identity-providers/idp_id/provisioning/scim-tokens/idp_scim_token_id", None, 1
+    )
+
+
 def test_organization_identityProviders_provisioning_scimTokens_delete() -> None:
     """Test delete endpoint with WireMock"""
     test_id = "organization.identity_providers.provisioning.scim_tokens.delete.0"

@@ -7,8 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .cross_app_access_resource_app import CrossAppAccessResourceApp
 from .idp_google_apps_options_request import IdpGoogleAppsOptionsRequest
 from .idp_google_apps_request_strategy import IdpGoogleAppsRequestStrategy
-from .idp_id import IdpId
-from .organization_access_level_enum import OrganizationAccessLevelEnum
 
 
 class IdpGoogleAppsRequest(UniversalBaseModel):
@@ -22,7 +20,6 @@ class IdpGoogleAppsRequest(UniversalBaseModel):
     Identity provider specific options.
     """
 
-    id: typing.Optional[IdpId] = None
     name: str = pydantic.Field()
     """
     The name of the identity provider
@@ -53,7 +50,6 @@ class IdpGoogleAppsRequest(UniversalBaseModel):
     True if the identity provider is enabled for the organization.
     """
 
-    access_level: typing.Optional[OrganizationAccessLevelEnum] = None
     use_for_third_party_client_access: typing.Optional[bool] = pydantic.Field(default=None)
     """
     True if third-party applications can use it. If false, only first-party applications with the connection enabled can use it. Defaults to false.

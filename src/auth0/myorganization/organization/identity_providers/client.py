@@ -17,8 +17,10 @@ from ...types.update_identity_provider_response_content import UpdateIdentityPro
 from .raw_client import AsyncRawIdentityProvidersClient, RawIdentityProvidersClient
 
 if typing.TYPE_CHECKING:
+    from .directory_provisioning.client import AsyncDirectoryProvisioningClient, DirectoryProvisioningClient
     from .domains.client import AsyncDomainsClient, DomainsClient
     from .provisioning.client import AsyncProvisioningClient, ProvisioningClient
+    from .tests.client import AsyncTestsClient, TestsClient
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
 
@@ -29,6 +31,8 @@ class IdentityProvidersClient:
         self._client_wrapper = client_wrapper
         self._domains: typing.Optional[DomainsClient] = None
         self._provisioning: typing.Optional[ProvisioningClient] = None
+        self._directory_provisioning: typing.Optional[DirectoryProvisioningClient] = None
+        self._tests: typing.Optional[TestsClient] = None
 
     @property
     def with_raw_response(self) -> RawIdentityProvidersClient:
@@ -327,6 +331,22 @@ class IdentityProvidersClient:
             self._provisioning = ProvisioningClient(client_wrapper=self._client_wrapper)
         return self._provisioning
 
+    @property
+    def directory_provisioning(self):
+        if self._directory_provisioning is None:
+            from .directory_provisioning.client import DirectoryProvisioningClient  # noqa: E402
+
+            self._directory_provisioning = DirectoryProvisioningClient(client_wrapper=self._client_wrapper)
+        return self._directory_provisioning
+
+    @property
+    def tests(self):
+        if self._tests is None:
+            from .tests.client import TestsClient  # noqa: E402
+
+            self._tests = TestsClient(client_wrapper=self._client_wrapper)
+        return self._tests
+
 
 class AsyncIdentityProvidersClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -334,6 +354,8 @@ class AsyncIdentityProvidersClient:
         self._client_wrapper = client_wrapper
         self._domains: typing.Optional[AsyncDomainsClient] = None
         self._provisioning: typing.Optional[AsyncProvisioningClient] = None
+        self._directory_provisioning: typing.Optional[AsyncDirectoryProvisioningClient] = None
+        self._tests: typing.Optional[AsyncTestsClient] = None
 
     @property
     def with_raw_response(self) -> AsyncRawIdentityProvidersClient:
@@ -687,3 +709,19 @@ class AsyncIdentityProvidersClient:
 
             self._provisioning = AsyncProvisioningClient(client_wrapper=self._client_wrapper)
         return self._provisioning
+
+    @property
+    def directory_provisioning(self):
+        if self._directory_provisioning is None:
+            from .directory_provisioning.client import AsyncDirectoryProvisioningClient  # noqa: E402
+
+            self._directory_provisioning = AsyncDirectoryProvisioningClient(client_wrapper=self._client_wrapper)
+        return self._directory_provisioning
+
+    @property
+    def tests(self):
+        if self._tests is None:
+            from .tests.client import AsyncTestsClient  # noqa: E402
+
+            self._tests = AsyncTestsClient(client_wrapper=self._client_wrapper)
+        return self._tests

@@ -2,4 +2,4 @@
 
 import typing
 
-IdentityProvidersConfigProvisioningMethodsEnum = typing.Union[typing.Literal["scim"], typing.Any]
+IdentityProvidersConfigProvisioningMethodsEnum = typing.Union[typing.Literal["scim", "google_workspace"], typing.Any]

@@ -5,6 +5,10 @@ import typing
 from .....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from .....core.request_options import RequestOptions
 from .....types.create_idp_provisioning_scim_token_response_content import CreateIdpProvisioningScimTokenResponseContent
+from .....types.get_idp_provisioning_scim_token_response_content import GetIdpProvisioningScimTokenResponseContent
+from .....types.identity_providers_config_provisioning_configuration_scim_tokens_scopes_enum import (
+    IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum,
+)
 from .....types.idp_id import IdpId
 from .....types.idp_provisioning_scim_token_id import IdpProvisioningScimTokenId
 from .....types.list_idp_provisioning_scim_tokens_response_content import ListIdpProvisioningScimTokensResponseContent
@@ -66,6 +70,9 @@ class ScimTokensClient:
         idp_id: IdpId,
         *,
         token_lifetime: typing.Optional[int] = OMIT,
+        scopes: typing.Optional[
+            typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateIdpProvisioningScimTokenResponseContent:
         """
@@ -76,7 +83,10 @@ class ScimTokensClient:
         idp_id : IdpId
 
         token_lifetime : typing.Optional[int]
-            Lifetime of the token in seconds. Do not set for non-expiring tokens.
+            Lifetime of the token in seconds. If omitted, the connection profile's default expiry applies, or its maximum allowed expiry if no default is set; if neither is set, the token does not expire. Set to null for a non-expiring token; this is rejected if the connection profile sets a maximum allowed expiry.
+
+        scopes : typing.Optional[typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]]
+            The scopes of the token. Must be a subset of the scopes allowed by the connection profile. Defaults to all the scopes allowed by the connection profile.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -98,7 +108,48 @@ class ScimTokensClient:
             token_lifetime=86400,
         )
         """
-        _response = self._raw_client.create(idp_id, token_lifetime=token_lifetime, request_options=request_options)
+        _response = self._raw_client.create(
+            idp_id, token_lifetime=token_lifetime, scopes=scopes, request_options=request_options
+        )
+        return _response.data
+
+    def get(
+        self,
+        idp_id: IdpId,
+        idp_scim_token_id: IdpProvisioningScimTokenId,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetIdpProvisioningScimTokenResponseContent:
+        """
+        Retrieve the metadata of a SCIM token specified by token ID for the Provisioning Configuration of an Identity Provider specified by ID for this Organization. The token value is never returned.
+
+        Parameters
+        ----------
+        idp_id : IdpId
+
+        idp_scim_token_id : IdpProvisioningScimTokenId
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetIdpProvisioningScimTokenResponseContent
+            Provisioning SCIM token metadata successfully retrieved.
+
+        Examples
+        --------
+        from auth0 import Auth0
+
+        client = Auth0(
+            token="YOUR_TOKEN",
+        )
+        client.organization.identity_providers.provisioning.scim_tokens.get(
+            idp_id="idp_id",
+            idp_scim_token_id="idp_scim_token_id",
+        )
+        """
+        _response = self._raw_client.get(idp_id, idp_scim_token_id, request_options=request_options)
         return _response.data
 
     def delete(
@@ -200,6 +251,9 @@ class AsyncScimTokensClient:
         idp_id: IdpId,
         *,
         token_lifetime: typing.Optional[int] = OMIT,
+        scopes: typing.Optional[
+            typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateIdpProvisioningScimTokenResponseContent:
         """
@@ -210,7 +264,10 @@ class AsyncScimTokensClient:
         idp_id : IdpId
 
         token_lifetime : typing.Optional[int]
-            Lifetime of the token in seconds. Do not set for non-expiring tokens.
+            Lifetime of the token in seconds. If omitted, the connection profile's default expiry applies, or its maximum allowed expiry if no default is set; if neither is set, the token does not expire. Set to null for a non-expiring token; this is rejected if the connection profile sets a maximum allowed expiry.
+
+        scopes : typing.Optional[typing.Sequence[IdentityProvidersConfigProvisioningConfigurationScimTokensScopesEnum]]
+            The scopes of the token. Must be a subset of the scopes allowed by the connection profile. Defaults to all the scopes allowed by the connection profile.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -241,8 +298,55 @@ class AsyncScimTokensClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.create(
-            idp_id, token_lifetime=token_lifetime, request_options=request_options
+            idp_id, token_lifetime=token_lifetime, scopes=scopes, request_options=request_options
         )
+        return _response.data
+
+    async def get(
+        self,
+        idp_id: IdpId,
+        idp_scim_token_id: IdpProvisioningScimTokenId,
+        *,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetIdpProvisioningScimTokenResponseContent:
+        """
+        Retrieve the metadata of a SCIM token specified by token ID for the Provisioning Configuration of an Identity Provider specified by ID for this Organization. The token value is never returned.
+
+        Parameters
+        ----------
+        idp_id : IdpId
+
+        idp_scim_token_id : IdpProvisioningScimTokenId
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetIdpProvisioningScimTokenResponseContent
+            Provisioning SCIM token metadata successfully retrieved.
+
+        Examples
+        --------
+        import asyncio
+
+        from auth0 import AsyncAuth0
+
+        client = AsyncAuth0(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.organization.identity_providers.provisioning.scim_tokens.get(
+                idp_id="idp_id",
+                idp_scim_token_id="idp_scim_token_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get(idp_id, idp_scim_token_id, request_options=request_options)
         return _response.data
 
     async def delete(

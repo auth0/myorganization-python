@@ -29,31 +29,6 @@ class OrganizationDetailsClient:
         """
         return self._raw_client
 
-    def delete(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
-        """
-        Permanently delete this Organization.
-
-        Parameters
-        ----------
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        None
-
-        Examples
-        --------
-        from auth0 import Auth0
-
-        client = Auth0(
-            token="YOUR_TOKEN",
-        )
-        client.organization_details.delete()
-        """
-        _response = self._raw_client.delete(request_options=request_options)
-        return _response.data
-
     def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> GetOrganizationDetailsResponseContent:
         """
         Retrieve details for this Organization, including display name and branding options. To learn more about Auth0 Organizations, read [Organizations](https://auth0.com/docs/manage-users/organizations).
@@ -155,39 +130,6 @@ class AsyncOrganizationDetailsClient:
         AsyncRawOrganizationDetailsClient
         """
         return self._raw_client
-
-    async def delete(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
-        """
-        Permanently delete this Organization.
-
-        Parameters
-        ----------
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        None
-
-        Examples
-        --------
-        import asyncio
-
-        from auth0 import AsyncAuth0
-
-        client = AsyncAuth0(
-            token="YOUR_TOKEN",
-        )
-
-
-        async def main() -> None:
-            await client.organization_details.delete()
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.delete(request_options=request_options)
-        return _response.data
 
     async def get(
         self, *, request_options: typing.Optional[RequestOptions] = None
