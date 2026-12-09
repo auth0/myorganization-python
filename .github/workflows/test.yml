@@ -38,15 +38,20 @@ jobs:
           python-version: "${{ matrix.python-version }}"
 
       - name: Configure dependencies
+        env:
+          PIPX_HOME: ${{ runner.temp }}/pipx
+          PIPX_BIN_DIR: ${{ runner.temp }}/pipx/bin
         run: |
           pip install --user --upgrade pip
           pip install --user pipx
           pip install --user setuptools
           pipx ensurepath
-          pipx install poetry
+          pipx install poetry==2.1.2
+          echo "$PIPX_BIN_DIR" >> "$GITHUB_PATH"
+          export PATH="$PIPX_BIN_DIR:$PATH"
           poetry config virtualenvs.in-project true
           poetry install --with dev
-          poetry self add "poetry-dynamic-versioning[plugin]"
+          poetry self add "poetry-dynamic-versioning[plugin]==1.10.1"
 
       - name: Run tests
         run: |
