@@ -1,5 +1,31 @@
 # Change Log
 
+## [2.1.0](https://github.com/auth0/myorganization-python/tree/2.1.0) (2026-12-09)
+[Full Changelog](https://github.com/auth0/myorganization-python/compare/2.0.0...2.1.0)
+
+**Breaking Changes**
+- `OrganizationDetails.delete` moved to `Organization.delete`. Replace `client.organization_details.delete()` with `client.organization.delete()` (including the async and `with_raw_response` variants). The old method is removed with no deprecated alias [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- `id` and `access_level` removed from the request types `IdpAdfsRequest`, `IdpGoogleAppsRequest`, `IdpOidcRequest`, `IdpOktaRequest`, `IdpPingFederateRequest`, `IdpSamlpRequest`, and `IdpWaadRequest`. Both fields are read-only, so stop passing them [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+
+**Added**
+- Directory provisioning - `client.organization.identity_providers.directory_provisioning` with `get`, `create`, `update`, `delete`, and `verify` [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- Identity provider tests - `client.organization.identity_providers.tests` with `create` and `get`, plus the `IdpTest*` response types [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- Identity provider instructions - `client.organization.configuration.identity_provider_instructions.get` and `identity_provider_provisioning_instructions.get`, plus the `IdpInstructions*` and `IdpProvisioningInstructions*` types [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- Domain updates - `client.organization.domains.update` for `use_for_organization_discovery`, with `UpdateOrganizationDomainResponseContent` [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- SCIM tokens - `client.organization.identity_providers.provisioning.scim_tokens.get` [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- Deletion behavior - `OrganizationDeletionBehaviorEnum` (`allow`, `allow_if_empty`) [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- Identity provider config - `IdentityProvidersConfigUserAttributes`, `IdentityProvidersConfigDomainAliases`, and a `google_workspace` provisioning option [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- New OAuth scopes for identity provider tests, groups, and group roles (`OAuthScope`) [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+
+**Changed**
+- `GetConfigurationResponseContent` gains `organization_deletion_behavior` and `use_for_organization_discovery` [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- `OrgDomain` gains `use_for_organization_discovery` and `identity_provider_association` [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- `domains.create` gains an optional `use_for_organization_discovery` parameter [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- `scim_tokens.create`: omitting `token_lifetime` now applies the connection profile's default or maximum expiry, where it previously meant a non-expiring token. Pass `token_lifetime=None` for a non-expiring token, which is rejected if the connection profile sets a maximum allowed expiry [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- `scim_tokens.create` gains an optional `scopes` parameter [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- `IdentityProvidersConfigStrategyBase` gains an optional `user_attributes` [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+- `IdentityProvidersConfig` gains a required `domain_aliases_config` and is the response of `configuration.identity_providers.get` [\#43](https://github.com/auth0/myorganization-python/pull/43) ([fern-api](https://github.com/apps/fern-api))
+
 ## [2.0.0](https://github.com/auth0/myorganization-python/tree/2.0.0) (2026-09-17)
 [Full Changelog](https://github.com/auth0/myorganization-python/compare/1.0.0...2.0.0)
 
