@@ -26,7 +26,7 @@ class RawIdentityProvidersClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[GetIdpConfigurationResponseContent]:
         """
-        Retrieve the [Connection Profile](https://auth0.com/docs/authenticate/enterprise-connections/connection-profile) for this application. You should cache this information as it does not change frequently.
+        Retrieve the [Connection Profile](https://auth0.com/docs/authenticate/enterprise-connections/connection-profile) for this application. When a User Attribute Profile is configured, each strategy also includes `user_attributes`: the fields an administrator must configure in their identity provider for that strategy, available before an identity provider exists. You should cache this information as it does not change frequently.
 
         Parameters
         ----------
@@ -115,7 +115,7 @@ class AsyncRawIdentityProvidersClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[GetIdpConfigurationResponseContent]:
         """
-        Retrieve the [Connection Profile](https://auth0.com/docs/authenticate/enterprise-connections/connection-profile) for this application. You should cache this information as it does not change frequently.
+        Retrieve the [Connection Profile](https://auth0.com/docs/authenticate/enterprise-connections/connection-profile) for this application. When a User Attribute Profile is configured, each strategy also includes `user_attributes`: the fields an administrator must configure in their identity provider for that strategy, available before an identity provider exists. You should cache this information as it does not change frequently.
 
         Parameters
         ----------

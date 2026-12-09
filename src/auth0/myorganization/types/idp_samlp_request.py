@@ -5,10 +5,8 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .cross_app_access_resource_app import CrossAppAccessResourceApp
-from .idp_id import IdpId
 from .idp_samlp_options_request import IdpSamlpOptionsRequest
 from .idp_samlp_request_strategy import IdpSamlpRequestStrategy
-from .organization_access_level_enum import OrganizationAccessLevelEnum
 
 
 class IdpSamlpRequest(UniversalBaseModel):
@@ -22,7 +20,6 @@ class IdpSamlpRequest(UniversalBaseModel):
     Identity provider specific options.
     """
 
-    id: typing.Optional[IdpId] = None
     name: str = pydantic.Field()
     """
     The name of the identity provider
@@ -53,7 +50,6 @@ class IdpSamlpRequest(UniversalBaseModel):
     True if the identity provider is enabled for the organization.
     """
 
-    access_level: typing.Optional[OrganizationAccessLevelEnum] = None
     use_for_third_party_client_access: typing.Optional[bool] = pydantic.Field(default=None)
     """
     True if third-party applications can use it. If false, only first-party applications with the connection enabled can use it. Defaults to false.

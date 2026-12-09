@@ -13,6 +13,8 @@ from ...types.list_organization_domains_response_content import ListOrganization
 from ...types.org_domain import OrgDomain
 from ...types.org_domain_id import OrgDomainId
 from ...types.org_domain_name import OrgDomainName
+from ...types.org_domain_use_for_organization_discovery import OrgDomainUseForOrganizationDiscovery
+from ...types.update_organization_domain_response_content import UpdateOrganizationDomainResponseContent
 from .raw_client import AsyncRawDomainsClient, RawDomainsClient
 
 if typing.TYPE_CHECKING:
@@ -86,7 +88,11 @@ class DomainsClient:
         return self._raw_client.list(from_=from_, take=take, request_options=request_options)
 
     def create(
-        self, *, domain: OrgDomainName, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        domain: OrgDomainName,
+        use_for_organization_discovery: typing.Optional[OrgDomainUseForOrganizationDiscovery] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateOrganizationDomainResponseContent:
         """
         Create a domain for an Auth0 Organization and optionally enable Organization Discovery for members during the user login flow
@@ -94,6 +100,8 @@ class DomainsClient:
         Parameters
         ----------
         domain : OrgDomainName
+
+        use_for_organization_discovery : typing.Optional[OrgDomainUseForOrganizationDiscovery]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -114,7 +122,11 @@ class DomainsClient:
             domain="acme.com",
         )
         """
-        _response = self._raw_client.create(domain=domain, request_options=request_options)
+        _response = self._raw_client.create(
+            domain=domain,
+            use_for_organization_discovery=use_for_organization_discovery,
+            request_options=request_options,
+        )
         return _response.data
 
     def get(
@@ -176,6 +188,48 @@ class DomainsClient:
         )
         """
         _response = self._raw_client.delete(domain_id, request_options=request_options)
+        return _response.data
+
+    def update(
+        self,
+        domain_id: OrgDomainId,
+        *,
+        use_for_organization_discovery: bool,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateOrganizationDomainResponseContent:
+        """
+        Update an Auth0 Organization domain. Currently only `use_for_organization_discovery` can be updated. The value must be one of the `allowed_values` configured in the Organization Template.
+
+        Parameters
+        ----------
+        domain_id : OrgDomainId
+
+        use_for_organization_discovery : bool
+            Whether the domain is used for organization discovery. Must be one of the `allowed_values` configured in the Organization Template.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateOrganizationDomainResponseContent
+            Organization domain successfully updated.
+
+        Examples
+        --------
+        from auth0 import Auth0
+
+        client = Auth0(
+            token="YOUR_TOKEN",
+        )
+        client.organization.domains.update(
+            domain_id="domain_id",
+            use_for_organization_discovery=True,
+        )
+        """
+        _response = self._raw_client.update(
+            domain_id, use_for_organization_discovery=use_for_organization_discovery, request_options=request_options
+        )
         return _response.data
 
     @property
@@ -268,7 +322,11 @@ class AsyncDomainsClient:
         return await self._raw_client.list(from_=from_, take=take, request_options=request_options)
 
     async def create(
-        self, *, domain: OrgDomainName, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        domain: OrgDomainName,
+        use_for_organization_discovery: typing.Optional[OrgDomainUseForOrganizationDiscovery] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateOrganizationDomainResponseContent:
         """
         Create a domain for an Auth0 Organization and optionally enable Organization Discovery for members during the user login flow
@@ -276,6 +334,8 @@ class AsyncDomainsClient:
         Parameters
         ----------
         domain : OrgDomainName
+
+        use_for_organization_discovery : typing.Optional[OrgDomainUseForOrganizationDiscovery]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -304,7 +364,11 @@ class AsyncDomainsClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create(domain=domain, request_options=request_options)
+        _response = await self._raw_client.create(
+            domain=domain,
+            use_for_organization_discovery=use_for_organization_discovery,
+            request_options=request_options,
+        )
         return _response.data
 
     async def get(
@@ -382,6 +446,56 @@ class AsyncDomainsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.delete(domain_id, request_options=request_options)
+        return _response.data
+
+    async def update(
+        self,
+        domain_id: OrgDomainId,
+        *,
+        use_for_organization_discovery: bool,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateOrganizationDomainResponseContent:
+        """
+        Update an Auth0 Organization domain. Currently only `use_for_organization_discovery` can be updated. The value must be one of the `allowed_values` configured in the Organization Template.
+
+        Parameters
+        ----------
+        domain_id : OrgDomainId
+
+        use_for_organization_discovery : bool
+            Whether the domain is used for organization discovery. Must be one of the `allowed_values` configured in the Organization Template.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateOrganizationDomainResponseContent
+            Organization domain successfully updated.
+
+        Examples
+        --------
+        import asyncio
+
+        from auth0 import AsyncAuth0
+
+        client = AsyncAuth0(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.organization.domains.update(
+                domain_id="domain_id",
+                use_for_organization_discovery=True,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update(
+            domain_id, use_for_organization_discovery=use_for_organization_discovery, request_options=request_options
+        )
         return _response.data
 
     @property

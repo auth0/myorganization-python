@@ -5,6 +5,7 @@ from __future__ import annotations
 import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawOrganizationClient, RawOrganizationClient
 
 if typing.TYPE_CHECKING:
@@ -41,6 +42,31 @@ class OrganizationClient:
         RawOrganizationClient
         """
         return self._raw_client
+
+    def delete(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Permanently delete this Organization.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from auth0 import Auth0
+
+        client = Auth0(
+            token="YOUR_TOKEN",
+        )
+        client.organization.delete()
+        """
+        _response = self._raw_client.delete(request_options=request_options)
+        return _response.data
 
     @property
     def configuration(self):
@@ -130,6 +156,39 @@ class AsyncOrganizationClient:
         AsyncRawOrganizationClient
         """
         return self._raw_client
+
+    async def delete(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Permanently delete this Organization.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from auth0 import AsyncAuth0
+
+        client = AsyncAuth0(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.organization.delete()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete(request_options=request_options)
+        return _response.data
 
     @property
     def configuration(self):

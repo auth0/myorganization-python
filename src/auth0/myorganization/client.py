@@ -97,16 +97,8 @@ class Auth0:
             max_retries=_defaulted_max_retries,
             logging=logging,
         )
-        self._organization_details: typing.Optional[OrganizationDetailsClient] = None
         self._organization: typing.Optional[OrganizationClient] = None
-
-    @property
-    def organization_details(self):
-        if self._organization_details is None:
-            from .organization_details.client import OrganizationDetailsClient  # noqa: E402
-
-            self._organization_details = OrganizationDetailsClient(client_wrapper=self._client_wrapper)
-        return self._organization_details
+        self._organization_details: typing.Optional[OrganizationDetailsClient] = None
 
     @property
     def organization(self):
@@ -115,6 +107,14 @@ class Auth0:
 
             self._organization = OrganizationClient(client_wrapper=self._client_wrapper)
         return self._organization
+
+    @property
+    def organization_details(self):
+        if self._organization_details is None:
+            from .organization_details.client import OrganizationDetailsClient  # noqa: E402
+
+            self._organization_details = OrganizationDetailsClient(client_wrapper=self._client_wrapper)
+        return self._organization_details
 
 
 def _make_default_async_client(
@@ -221,16 +221,8 @@ class AsyncAuth0:
             max_retries=_defaulted_max_retries,
             logging=logging,
         )
-        self._organization_details: typing.Optional[AsyncOrganizationDetailsClient] = None
         self._organization: typing.Optional[AsyncOrganizationClient] = None
-
-    @property
-    def organization_details(self):
-        if self._organization_details is None:
-            from .organization_details.client import AsyncOrganizationDetailsClient  # noqa: E402
-
-            self._organization_details = AsyncOrganizationDetailsClient(client_wrapper=self._client_wrapper)
-        return self._organization_details
+        self._organization_details: typing.Optional[AsyncOrganizationDetailsClient] = None
 
     @property
     def organization(self):
@@ -239,6 +231,14 @@ class AsyncAuth0:
 
             self._organization = AsyncOrganizationClient(client_wrapper=self._client_wrapper)
         return self._organization
+
+    @property
+    def organization_details(self):
+        if self._organization_details is None:
+            from .organization_details.client import AsyncOrganizationDetailsClient  # noqa: E402
+
+            self._organization_details = AsyncOrganizationDetailsClient(client_wrapper=self._client_wrapper)
+        return self._organization_details
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: Auth0Environment) -> str:

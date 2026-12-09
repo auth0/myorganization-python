@@ -6,8 +6,13 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from . import domains, provisioning
-_dynamic_imports: typing.Dict[str, str] = {"domains": ".domains", "provisioning": ".provisioning"}
+    from . import directory_provisioning, domains, provisioning, tests
+_dynamic_imports: typing.Dict[str, str] = {
+    "directory_provisioning": ".directory_provisioning",
+    "domains": ".domains",
+    "provisioning": ".provisioning",
+    "tests": ".tests",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +36,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["domains", "provisioning"]
+__all__ = ["directory_provisioning", "domains", "provisioning", "tests"]

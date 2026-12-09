@@ -8,11 +8,14 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .bad_request_error_body import BadRequestErrorBody
     from .base_user_attribute_map_item import BaseUserAttributeMapItem
+    from .create_directory_provisioning_response_content import CreateDirectoryProvisioningResponseContent
     from .create_id_p_provisioning_config_response_content import CreateIdPProvisioningConfigResponseContent
     from .create_identity_provider_request_content import CreateIdentityProviderRequestContent
     from .create_identity_provider_response_content import CreateIdentityProviderResponseContent
     from .create_idp_domain_response_content import CreateIdpDomainResponseContent
     from .create_idp_provisioning_scim_token_response_content import CreateIdpProvisioningScimTokenResponseContent
+    from .create_idp_test_response_content import CreateIdpTestResponseContent
+    from .create_idp_test_response_content_status import CreateIdpTestResponseContentStatus
     from .create_member_invitation_invitee import CreateMemberInvitationInvitee
     from .create_member_invitation_response_content import CreateMemberInvitationResponseContent
     from .create_organization_domain_response_content import CreateOrganizationDomainResponseContent
@@ -21,12 +24,21 @@ if typing.TYPE_CHECKING:
     from .cross_app_access_resource_app_status_config import CrossAppAccessResourceAppStatusConfig
     from .cross_app_access_resource_app_status_config_enum import CrossAppAccessResourceAppStatusConfigEnum
     from .cross_app_access_resource_app_status_enum import CrossAppAccessResourceAppStatusEnum
+    from .directory_provisioning_config import DirectoryProvisioningConfig
+    from .directory_provisioning_consent_status_enum import DirectoryProvisioningConsentStatusEnum
+    from .directory_provisioning_status_enum import DirectoryProvisioningStatusEnum
     from .domain_idp import DomainIdp
     from .error_response_content import ErrorResponseContent
     from .get_configuration_response_content import GetConfigurationResponseContent
     from .get_id_p_provisioning_config_response_content import GetIdPProvisioningConfigResponseContent
+    from .get_identity_provider_instructions_response_content import GetIdentityProviderInstructionsResponseContent
+    from .get_identity_provider_provisioning_instructions_response_content import (
+        GetIdentityProviderProvisioningInstructionsResponseContent,
+    )
     from .get_identity_provider_response_content import GetIdentityProviderResponseContent
     from .get_idp_configuration_response_content import GetIdpConfigurationResponseContent
+    from .get_idp_provisioning_scim_token_response_content import GetIdpProvisioningScimTokenResponseContent
+    from .get_idp_test_response_content import GetIdpTestResponseContent
     from .get_member_invitation_response_content import GetMemberInvitationResponseContent
     from .get_member_invitation_roles_response_content import GetMemberInvitationRolesResponseContent
     from .get_organization_details_response_content import GetOrganizationDetailsResponseContent
@@ -41,9 +53,14 @@ if typing.TYPE_CHECKING:
     from .identity_provider_config_samlp import IdentityProviderConfigSamlp
     from .identity_provider_config_waad import IdentityProviderConfigWaad
     from .identity_providers_config import IdentityProvidersConfig
+    from .identity_providers_config_domain_aliases import IdentityProvidersConfigDomainAliases
+    from .identity_providers_config_domain_verification_enum import IdentityProvidersConfigDomainVerificationEnum
     from .identity_providers_config_enabled_features_enum import IdentityProvidersConfigEnabledFeaturesEnum
     from .identity_providers_config_organization import IdentityProvidersConfigOrganization
     from .identity_providers_config_provisioning_configuration import IdentityProvidersConfigProvisioningConfiguration
+    from .identity_providers_config_provisioning_configuration_google_workspace import (
+        IdentityProvidersConfigProvisioningConfigurationGoogleWorkspace,
+    )
     from .identity_providers_config_provisioning_configuration_on_login import (
         IdentityProvidersConfigProvisioningConfigurationOnLogin,
     )
@@ -62,6 +79,8 @@ if typing.TYPE_CHECKING:
     from .identity_providers_config_provisioning_methods_enum import IdentityProvidersConfigProvisioningMethodsEnum
     from .identity_providers_config_strategy_base import IdentityProvidersConfigStrategyBase
     from .identity_providers_config_strategy_override import IdentityProvidersConfigStrategyOverride
+    from .identity_providers_config_user_attribute import IdentityProvidersConfigUserAttribute
+    from .identity_providers_config_user_attributes import IdentityProvidersConfigUserAttributes
     from .idp_adfs_options_request import IdpAdfsOptionsRequest
     from .idp_adfs_options_request_adfs_server import IdpAdfsOptionsRequestAdfsServer
     from .idp_adfs_options_request_fed_metadata_xml import IdpAdfsOptionsRequestFedMetadataXml
@@ -84,6 +103,24 @@ if typing.TYPE_CHECKING:
     from .idp_google_apps_response_strategy import IdpGoogleAppsResponseStrategy
     from .idp_google_apps_update_request import IdpGoogleAppsUpdateRequest
     from .idp_id import IdpId
+    from .idp_instructions_adfs_configure_connection_component import IdpInstructionsAdfsConfigureConnectionComponent
+    from .idp_instructions_google_apps_configure_connection_component import (
+        IdpInstructionsGoogleAppsConfigureConnectionComponent,
+    )
+    from .idp_instructions_lifecycle_status_enum import IdpInstructionsLifecycleStatusEnum
+    from .idp_instructions_locale_enum import IdpInstructionsLocaleEnum
+    from .idp_instructions_markdown_component import IdpInstructionsMarkdownComponent
+    from .idp_instructions_okta_configure_connection_component import IdpInstructionsOktaConfigureConnectionComponent
+    from .idp_instructions_page import IdpInstructionsPage
+    from .idp_instructions_page_content import IdpInstructionsPageContent
+    from .idp_instructions_page_content_type_enum import IdpInstructionsPageContentTypeEnum
+    from .idp_instructions_page_entry_condition_enum import IdpInstructionsPageEntryConditionEnum
+    from .idp_instructions_page_exit_condition_enum import IdpInstructionsPageExitConditionEnum
+    from .idp_instructions_tab import IdpInstructionsTab
+    from .idp_instructions_tab_content import IdpInstructionsTabContent
+    from .idp_instructions_tab_content_type_enum import IdpInstructionsTabContentTypeEnum
+    from .idp_instructions_tabs_component import IdpInstructionsTabsComponent
+    from .idp_instructions_version_info import IdpInstructionsVersionInfo
     from .idp_known_request import IdpKnownRequest
     from .idp_known_response import IdpKnownResponse
     from .idp_oidc_options_request import IdpOidcOptionsRequest
@@ -111,6 +148,15 @@ if typing.TYPE_CHECKING:
     from .idp_ping_federate_update_request import IdpPingFederateUpdateRequest
     from .idp_protocol_binding_type_enum import IdpProtocolBindingTypeEnum
     from .idp_provisioning_config import IdpProvisioningConfig
+    from .idp_provisioning_instructions_markdown_component import IdpProvisioningInstructionsMarkdownComponent
+    from .idp_provisioning_instructions_markdown_variant_enum import IdpProvisioningInstructionsMarkdownVariantEnum
+    from .idp_provisioning_instructions_page import IdpProvisioningInstructionsPage
+    from .idp_provisioning_instructions_page_content import IdpProvisioningInstructionsPageContent
+    from .idp_provisioning_instructions_page_content_type_enum import IdpProvisioningInstructionsPageContentTypeEnum
+    from .idp_provisioning_instructions_page_entry_condition_enum import (
+        IdpProvisioningInstructionsPageEntryConditionEnum,
+    )
+    from .idp_provisioning_instructions_page_exit_condition_enum import IdpProvisioningInstructionsPageExitConditionEnum
     from .idp_provisioning_method_enum import IdpProvisioningMethodEnum
     from .idp_provisioning_scim_token_id import IdpProvisioningScimTokenId
     from .idp_provisioning_user_attribute_map_item import IdpProvisioningUserAttributeMapItem
@@ -131,6 +177,17 @@ if typing.TYPE_CHECKING:
     from .idp_sign_alg_digest_type_enum import IdpSignAlgDigestTypeEnum
     from .idp_sign_alg_type_enum import IdpSignAlgTypeEnum
     from .idp_strategy_enum import IdpStrategyEnum
+    from .idp_test_base_response import IdpTestBaseResponse
+    from .idp_test_error import IdpTestError
+    from .idp_test_error_detail import IdpTestErrorDetail
+    from .idp_test_error_status import IdpTestErrorStatus
+    from .idp_test_id import IdpTestId
+    from .idp_test_in_progress import IdpTestInProgress
+    from .idp_test_in_progress_status import IdpTestInProgressStatus
+    from .idp_test_status_enum import IdpTestStatusEnum
+    from .idp_test_success import IdpTestSuccess
+    from .idp_test_success_status import IdpTestSuccessStatus
+    from .idp_test_user import IdpTestUser
     from .idp_update_base import IdpUpdateBase
     from .idp_update_known_request import IdpUpdateKnownRequest
     from .idp_update_known_response import IdpUpdateKnownResponse
@@ -161,8 +218,10 @@ if typing.TYPE_CHECKING:
     from .org_details_read import OrgDetailsRead
     from .org_domain import OrgDomain
     from .org_domain_id import OrgDomainId
+    from .org_domain_identity_provider_association_enum import OrgDomainIdentityProviderAssociationEnum
     from .org_domain_name import OrgDomainName
     from .org_domain_status_enum import OrgDomainStatusEnum
+    from .org_domain_use_for_organization_discovery import OrgDomainUseForOrganizationDiscovery
     from .org_id import OrgId
     from .org_member import OrgMember
     from .org_member_base import OrgMemberBase
@@ -170,7 +229,9 @@ if typing.TYPE_CHECKING:
     from .org_member_id_read_only import OrgMemberIdReadOnly
     from .org_third_party_client_access_config import OrgThirdPartyClientAccessConfig
     from .org_third_party_client_access_enum import OrgThirdPartyClientAccessEnum
+    from .org_use_for_organization_discovery_config import OrgUseForOrganizationDiscoveryConfig
     from .organization_access_level_enum import OrganizationAccessLevelEnum
+    from .organization_deletion_behavior_enum import OrganizationDeletionBehaviorEnum
     from .organization_member_access_level_enum import OrganizationMemberAccessLevelEnum
     from .organization_member_roles_change_request_content import OrganizationMemberRolesChangeRequestContent
     from .role import Role
@@ -182,19 +243,24 @@ if typing.TYPE_CHECKING:
     from .update_identity_provider_response_content import UpdateIdentityProviderResponseContent
     from .update_organization_details_request_content import UpdateOrganizationDetailsRequestContent
     from .update_organization_details_response_content import UpdateOrganizationDetailsResponseContent
+    from .update_organization_domain_response_content import UpdateOrganizationDomainResponseContent
     from .user_attributes import UserAttributes
     from .user_store import UserStore
     from .user_store_id import UserStoreId
     from .validation_error_detail import ValidationErrorDetail
     from .validation_error_response_content import ValidationErrorResponseContent
+    from .verify_directory_provisioning_response_content import VerifyDirectoryProvisioningResponseContent
 _dynamic_imports: typing.Dict[str, str] = {
     "BadRequestErrorBody": ".bad_request_error_body",
     "BaseUserAttributeMapItem": ".base_user_attribute_map_item",
+    "CreateDirectoryProvisioningResponseContent": ".create_directory_provisioning_response_content",
     "CreateIdPProvisioningConfigResponseContent": ".create_id_p_provisioning_config_response_content",
     "CreateIdentityProviderRequestContent": ".create_identity_provider_request_content",
     "CreateIdentityProviderResponseContent": ".create_identity_provider_response_content",
     "CreateIdpDomainResponseContent": ".create_idp_domain_response_content",
     "CreateIdpProvisioningScimTokenResponseContent": ".create_idp_provisioning_scim_token_response_content",
+    "CreateIdpTestResponseContent": ".create_idp_test_response_content",
+    "CreateIdpTestResponseContentStatus": ".create_idp_test_response_content_status",
     "CreateMemberInvitationInvitee": ".create_member_invitation_invitee",
     "CreateMemberInvitationResponseContent": ".create_member_invitation_response_content",
     "CreateOrganizationDomainResponseContent": ".create_organization_domain_response_content",
@@ -203,12 +269,19 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CrossAppAccessResourceAppStatusConfig": ".cross_app_access_resource_app_status_config",
     "CrossAppAccessResourceAppStatusConfigEnum": ".cross_app_access_resource_app_status_config_enum",
     "CrossAppAccessResourceAppStatusEnum": ".cross_app_access_resource_app_status_enum",
+    "DirectoryProvisioningConfig": ".directory_provisioning_config",
+    "DirectoryProvisioningConsentStatusEnum": ".directory_provisioning_consent_status_enum",
+    "DirectoryProvisioningStatusEnum": ".directory_provisioning_status_enum",
     "DomainIdp": ".domain_idp",
     "ErrorResponseContent": ".error_response_content",
     "GetConfigurationResponseContent": ".get_configuration_response_content",
     "GetIdPProvisioningConfigResponseContent": ".get_id_p_provisioning_config_response_content",
+    "GetIdentityProviderInstructionsResponseContent": ".get_identity_provider_instructions_response_content",
+    "GetIdentityProviderProvisioningInstructionsResponseContent": ".get_identity_provider_provisioning_instructions_response_content",
     "GetIdentityProviderResponseContent": ".get_identity_provider_response_content",
     "GetIdpConfigurationResponseContent": ".get_idp_configuration_response_content",
+    "GetIdpProvisioningScimTokenResponseContent": ".get_idp_provisioning_scim_token_response_content",
+    "GetIdpTestResponseContent": ".get_idp_test_response_content",
     "GetMemberInvitationResponseContent": ".get_member_invitation_response_content",
     "GetMemberInvitationRolesResponseContent": ".get_member_invitation_roles_response_content",
     "GetOrganizationDetailsResponseContent": ".get_organization_details_response_content",
@@ -223,9 +296,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdentityProviderConfigSamlp": ".identity_provider_config_samlp",
     "IdentityProviderConfigWaad": ".identity_provider_config_waad",
     "IdentityProvidersConfig": ".identity_providers_config",
+    "IdentityProvidersConfigDomainAliases": ".identity_providers_config_domain_aliases",
+    "IdentityProvidersConfigDomainVerificationEnum": ".identity_providers_config_domain_verification_enum",
     "IdentityProvidersConfigEnabledFeaturesEnum": ".identity_providers_config_enabled_features_enum",
     "IdentityProvidersConfigOrganization": ".identity_providers_config_organization",
     "IdentityProvidersConfigProvisioningConfiguration": ".identity_providers_config_provisioning_configuration",
+    "IdentityProvidersConfigProvisioningConfigurationGoogleWorkspace": ".identity_providers_config_provisioning_configuration_google_workspace",
     "IdentityProvidersConfigProvisioningConfigurationOnLogin": ".identity_providers_config_provisioning_configuration_on_login",
     "IdentityProvidersConfigProvisioningConfigurationScim": ".identity_providers_config_provisioning_configuration_scim",
     "IdentityProvidersConfigProvisioningConfigurationScimTokens": ".identity_providers_config_provisioning_configuration_scim_tokens",
@@ -234,6 +310,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdentityProvidersConfigProvisioningMethodsEnum": ".identity_providers_config_provisioning_methods_enum",
     "IdentityProvidersConfigStrategyBase": ".identity_providers_config_strategy_base",
     "IdentityProvidersConfigStrategyOverride": ".identity_providers_config_strategy_override",
+    "IdentityProvidersConfigUserAttribute": ".identity_providers_config_user_attribute",
+    "IdentityProvidersConfigUserAttributes": ".identity_providers_config_user_attributes",
     "IdpAdfsOptionsRequest": ".idp_adfs_options_request",
     "IdpAdfsOptionsRequestAdfsServer": ".idp_adfs_options_request_adfs_server",
     "IdpAdfsOptionsRequestFedMetadataXml": ".idp_adfs_options_request_fed_metadata_xml",
@@ -256,6 +334,22 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdpGoogleAppsResponseStrategy": ".idp_google_apps_response_strategy",
     "IdpGoogleAppsUpdateRequest": ".idp_google_apps_update_request",
     "IdpId": ".idp_id",
+    "IdpInstructionsAdfsConfigureConnectionComponent": ".idp_instructions_adfs_configure_connection_component",
+    "IdpInstructionsGoogleAppsConfigureConnectionComponent": ".idp_instructions_google_apps_configure_connection_component",
+    "IdpInstructionsLifecycleStatusEnum": ".idp_instructions_lifecycle_status_enum",
+    "IdpInstructionsLocaleEnum": ".idp_instructions_locale_enum",
+    "IdpInstructionsMarkdownComponent": ".idp_instructions_markdown_component",
+    "IdpInstructionsOktaConfigureConnectionComponent": ".idp_instructions_okta_configure_connection_component",
+    "IdpInstructionsPage": ".idp_instructions_page",
+    "IdpInstructionsPageContent": ".idp_instructions_page_content",
+    "IdpInstructionsPageContentTypeEnum": ".idp_instructions_page_content_type_enum",
+    "IdpInstructionsPageEntryConditionEnum": ".idp_instructions_page_entry_condition_enum",
+    "IdpInstructionsPageExitConditionEnum": ".idp_instructions_page_exit_condition_enum",
+    "IdpInstructionsTab": ".idp_instructions_tab",
+    "IdpInstructionsTabContent": ".idp_instructions_tab_content",
+    "IdpInstructionsTabContentTypeEnum": ".idp_instructions_tab_content_type_enum",
+    "IdpInstructionsTabsComponent": ".idp_instructions_tabs_component",
+    "IdpInstructionsVersionInfo": ".idp_instructions_version_info",
     "IdpKnownRequest": ".idp_known_request",
     "IdpKnownResponse": ".idp_known_response",
     "IdpOidcOptionsRequest": ".idp_oidc_options_request",
@@ -283,6 +377,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdpPingFederateUpdateRequest": ".idp_ping_federate_update_request",
     "IdpProtocolBindingTypeEnum": ".idp_protocol_binding_type_enum",
     "IdpProvisioningConfig": ".idp_provisioning_config",
+    "IdpProvisioningInstructionsMarkdownComponent": ".idp_provisioning_instructions_markdown_component",
+    "IdpProvisioningInstructionsMarkdownVariantEnum": ".idp_provisioning_instructions_markdown_variant_enum",
+    "IdpProvisioningInstructionsPage": ".idp_provisioning_instructions_page",
+    "IdpProvisioningInstructionsPageContent": ".idp_provisioning_instructions_page_content",
+    "IdpProvisioningInstructionsPageContentTypeEnum": ".idp_provisioning_instructions_page_content_type_enum",
+    "IdpProvisioningInstructionsPageEntryConditionEnum": ".idp_provisioning_instructions_page_entry_condition_enum",
+    "IdpProvisioningInstructionsPageExitConditionEnum": ".idp_provisioning_instructions_page_exit_condition_enum",
     "IdpProvisioningMethodEnum": ".idp_provisioning_method_enum",
     "IdpProvisioningScimTokenId": ".idp_provisioning_scim_token_id",
     "IdpProvisioningUserAttributeMapItem": ".idp_provisioning_user_attribute_map_item",
@@ -303,6 +404,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdpSignAlgDigestTypeEnum": ".idp_sign_alg_digest_type_enum",
     "IdpSignAlgTypeEnum": ".idp_sign_alg_type_enum",
     "IdpStrategyEnum": ".idp_strategy_enum",
+    "IdpTestBaseResponse": ".idp_test_base_response",
+    "IdpTestError": ".idp_test_error",
+    "IdpTestErrorDetail": ".idp_test_error_detail",
+    "IdpTestErrorStatus": ".idp_test_error_status",
+    "IdpTestId": ".idp_test_id",
+    "IdpTestInProgress": ".idp_test_in_progress",
+    "IdpTestInProgressStatus": ".idp_test_in_progress_status",
+    "IdpTestStatusEnum": ".idp_test_status_enum",
+    "IdpTestSuccess": ".idp_test_success",
+    "IdpTestSuccessStatus": ".idp_test_success_status",
+    "IdpTestUser": ".idp_test_user",
     "IdpUpdateBase": ".idp_update_base",
     "IdpUpdateKnownRequest": ".idp_update_known_request",
     "IdpUpdateKnownResponse": ".idp_update_known_response",
@@ -333,8 +445,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrgDetailsRead": ".org_details_read",
     "OrgDomain": ".org_domain",
     "OrgDomainId": ".org_domain_id",
+    "OrgDomainIdentityProviderAssociationEnum": ".org_domain_identity_provider_association_enum",
     "OrgDomainName": ".org_domain_name",
     "OrgDomainStatusEnum": ".org_domain_status_enum",
+    "OrgDomainUseForOrganizationDiscovery": ".org_domain_use_for_organization_discovery",
     "OrgId": ".org_id",
     "OrgMember": ".org_member",
     "OrgMemberBase": ".org_member_base",
@@ -342,7 +456,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrgMemberIdReadOnly": ".org_member_id_read_only",
     "OrgThirdPartyClientAccessConfig": ".org_third_party_client_access_config",
     "OrgThirdPartyClientAccessEnum": ".org_third_party_client_access_enum",
+    "OrgUseForOrganizationDiscoveryConfig": ".org_use_for_organization_discovery_config",
     "OrganizationAccessLevelEnum": ".organization_access_level_enum",
+    "OrganizationDeletionBehaviorEnum": ".organization_deletion_behavior_enum",
     "OrganizationMemberAccessLevelEnum": ".organization_member_access_level_enum",
     "OrganizationMemberRolesChangeRequestContent": ".organization_member_roles_change_request_content",
     "Role": ".role",
@@ -352,11 +468,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateIdentityProviderResponseContent": ".update_identity_provider_response_content",
     "UpdateOrganizationDetailsRequestContent": ".update_organization_details_request_content",
     "UpdateOrganizationDetailsResponseContent": ".update_organization_details_response_content",
+    "UpdateOrganizationDomainResponseContent": ".update_organization_domain_response_content",
     "UserAttributes": ".user_attributes",
     "UserStore": ".user_store",
     "UserStoreId": ".user_store_id",
     "ValidationErrorDetail": ".validation_error_detail",
     "ValidationErrorResponseContent": ".validation_error_response_content",
+    "VerifyDirectoryProvisioningResponseContent": ".verify_directory_provisioning_response_content",
 }
 
 
@@ -384,11 +502,14 @@ def __dir__():
 __all__ = [
     "BadRequestErrorBody",
     "BaseUserAttributeMapItem",
+    "CreateDirectoryProvisioningResponseContent",
     "CreateIdPProvisioningConfigResponseContent",
     "CreateIdentityProviderRequestContent",
     "CreateIdentityProviderResponseContent",
     "CreateIdpDomainResponseContent",
     "CreateIdpProvisioningScimTokenResponseContent",
+    "CreateIdpTestResponseContent",
+    "CreateIdpTestResponseContentStatus",
     "CreateMemberInvitationInvitee",
     "CreateMemberInvitationResponseContent",
     "CreateOrganizationDomainResponseContent",
@@ -397,12 +518,19 @@ __all__ = [
     "CrossAppAccessResourceAppStatusConfig",
     "CrossAppAccessResourceAppStatusConfigEnum",
     "CrossAppAccessResourceAppStatusEnum",
+    "DirectoryProvisioningConfig",
+    "DirectoryProvisioningConsentStatusEnum",
+    "DirectoryProvisioningStatusEnum",
     "DomainIdp",
     "ErrorResponseContent",
     "GetConfigurationResponseContent",
     "GetIdPProvisioningConfigResponseContent",
+    "GetIdentityProviderInstructionsResponseContent",
+    "GetIdentityProviderProvisioningInstructionsResponseContent",
     "GetIdentityProviderResponseContent",
     "GetIdpConfigurationResponseContent",
+    "GetIdpProvisioningScimTokenResponseContent",
+    "GetIdpTestResponseContent",
     "GetMemberInvitationResponseContent",
     "GetMemberInvitationRolesResponseContent",
     "GetOrganizationDetailsResponseContent",
@@ -417,9 +545,12 @@ __all__ = [
     "IdentityProviderConfigSamlp",
     "IdentityProviderConfigWaad",
     "IdentityProvidersConfig",
+    "IdentityProvidersConfigDomainAliases",
+    "IdentityProvidersConfigDomainVerificationEnum",
     "IdentityProvidersConfigEnabledFeaturesEnum",
     "IdentityProvidersConfigOrganization",
     "IdentityProvidersConfigProvisioningConfiguration",
+    "IdentityProvidersConfigProvisioningConfigurationGoogleWorkspace",
     "IdentityProvidersConfigProvisioningConfigurationOnLogin",
     "IdentityProvidersConfigProvisioningConfigurationScim",
     "IdentityProvidersConfigProvisioningConfigurationScimTokens",
@@ -428,6 +559,8 @@ __all__ = [
     "IdentityProvidersConfigProvisioningMethodsEnum",
     "IdentityProvidersConfigStrategyBase",
     "IdentityProvidersConfigStrategyOverride",
+    "IdentityProvidersConfigUserAttribute",
+    "IdentityProvidersConfigUserAttributes",
     "IdpAdfsOptionsRequest",
     "IdpAdfsOptionsRequestAdfsServer",
     "IdpAdfsOptionsRequestFedMetadataXml",
@@ -450,6 +583,22 @@ __all__ = [
     "IdpGoogleAppsResponseStrategy",
     "IdpGoogleAppsUpdateRequest",
     "IdpId",
+    "IdpInstructionsAdfsConfigureConnectionComponent",
+    "IdpInstructionsGoogleAppsConfigureConnectionComponent",
+    "IdpInstructionsLifecycleStatusEnum",
+    "IdpInstructionsLocaleEnum",
+    "IdpInstructionsMarkdownComponent",
+    "IdpInstructionsOktaConfigureConnectionComponent",
+    "IdpInstructionsPage",
+    "IdpInstructionsPageContent",
+    "IdpInstructionsPageContentTypeEnum",
+    "IdpInstructionsPageEntryConditionEnum",
+    "IdpInstructionsPageExitConditionEnum",
+    "IdpInstructionsTab",
+    "IdpInstructionsTabContent",
+    "IdpInstructionsTabContentTypeEnum",
+    "IdpInstructionsTabsComponent",
+    "IdpInstructionsVersionInfo",
     "IdpKnownRequest",
     "IdpKnownResponse",
     "IdpOidcOptionsRequest",
@@ -477,6 +626,13 @@ __all__ = [
     "IdpPingFederateUpdateRequest",
     "IdpProtocolBindingTypeEnum",
     "IdpProvisioningConfig",
+    "IdpProvisioningInstructionsMarkdownComponent",
+    "IdpProvisioningInstructionsMarkdownVariantEnum",
+    "IdpProvisioningInstructionsPage",
+    "IdpProvisioningInstructionsPageContent",
+    "IdpProvisioningInstructionsPageContentTypeEnum",
+    "IdpProvisioningInstructionsPageEntryConditionEnum",
+    "IdpProvisioningInstructionsPageExitConditionEnum",
     "IdpProvisioningMethodEnum",
     "IdpProvisioningScimTokenId",
     "IdpProvisioningUserAttributeMapItem",
@@ -497,6 +653,17 @@ __all__ = [
     "IdpSignAlgDigestTypeEnum",
     "IdpSignAlgTypeEnum",
     "IdpStrategyEnum",
+    "IdpTestBaseResponse",
+    "IdpTestError",
+    "IdpTestErrorDetail",
+    "IdpTestErrorStatus",
+    "IdpTestId",
+    "IdpTestInProgress",
+    "IdpTestInProgressStatus",
+    "IdpTestStatusEnum",
+    "IdpTestSuccess",
+    "IdpTestSuccessStatus",
+    "IdpTestUser",
     "IdpUpdateBase",
     "IdpUpdateKnownRequest",
     "IdpUpdateKnownResponse",
@@ -527,8 +694,10 @@ __all__ = [
     "OrgDetailsRead",
     "OrgDomain",
     "OrgDomainId",
+    "OrgDomainIdentityProviderAssociationEnum",
     "OrgDomainName",
     "OrgDomainStatusEnum",
+    "OrgDomainUseForOrganizationDiscovery",
     "OrgId",
     "OrgMember",
     "OrgMemberBase",
@@ -536,7 +705,9 @@ __all__ = [
     "OrgMemberIdReadOnly",
     "OrgThirdPartyClientAccessConfig",
     "OrgThirdPartyClientAccessEnum",
+    "OrgUseForOrganizationDiscoveryConfig",
     "OrganizationAccessLevelEnum",
+    "OrganizationDeletionBehaviorEnum",
     "OrganizationMemberAccessLevelEnum",
     "OrganizationMemberRolesChangeRequestContent",
     "Role",
@@ -546,9 +717,11 @@ __all__ = [
     "UpdateIdentityProviderResponseContent",
     "UpdateOrganizationDetailsRequestContent",
     "UpdateOrganizationDetailsResponseContent",
+    "UpdateOrganizationDomainResponseContent",
     "UserAttributes",
     "UserStore",
     "UserStoreId",
     "ValidationErrorDetail",
     "ValidationErrorResponseContent",
+    "VerifyDirectoryProvisioningResponseContent",
 ]

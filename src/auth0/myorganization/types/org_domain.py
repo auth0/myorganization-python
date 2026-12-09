@@ -5,8 +5,10 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .org_domain_id import OrgDomainId
+from .org_domain_identity_provider_association_enum import OrgDomainIdentityProviderAssociationEnum
 from .org_domain_name import OrgDomainName
 from .org_domain_status_enum import OrgDomainStatusEnum
+from .org_domain_use_for_organization_discovery import OrgDomainUseForOrganizationDiscovery
 from .org_id import OrgId
 
 
@@ -24,6 +26,9 @@ class OrgDomain(UniversalBaseModel):
     """
     Stores the full domain where the TXT record should be added.
     """
+
+    use_for_organization_discovery: typing.Optional[OrgDomainUseForOrganizationDiscovery] = None
+    identity_provider_association: typing.Optional[OrgDomainIdentityProviderAssociationEnum] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

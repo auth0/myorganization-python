@@ -1,7 +1,7 @@
 {
   "mappings": [
     {
-      "id": "365475dc-6362-4043-9631-e477aab36c13",
+      "id": "c117fd5e-6518-477b-9f0a-0de5bcee2eae",
       "name": "Delete this Organization - default",
       "request": {
         "urlPathTemplate": "/",
@@ -19,7 +19,7 @@
           "Content-Type": "application/json"
         }
       },
-      "uuid": "365475dc-6362-4043-9631-e477aab36c13",
+      "uuid": "c117fd5e-6518-477b-9f0a-0de5bcee2eae",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -108,7 +108,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"allowed_strategies\": [\n    \"adfs\",\n    \"pingfederate\"\n  ],\n  \"connection_deletion_behavior\": \"allow\",\n  \"third_party_client_access\": {\n    \"default_value\": \"allow\",\n    \"allowed_values\": [\n      \"allow\"\n    ]\n  }\n}",
+        "body": "{\n  \"allowed_strategies\": [\n    \"adfs\",\n    \"pingfederate\"\n  ],\n  \"connection_deletion_behavior\": \"allow\",\n  \"organization_deletion_behavior\": \"allow_if_empty\",\n  \"third_party_client_access\": {\n    \"default_value\": \"allow\",\n    \"allowed_values\": [\n      \"allow\"\n    ]\n  },\n  \"use_for_organization_discovery\": {\n    \"default_value\": true,\n    \"allowed_values\": [\n      true\n    ]\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -192,7 +192,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"next\": \"eyJpZCI6Im9yZF96VzFVSGV0dmtCV1NXZENEZThEV3E3IiwidGVuYW50IjoidGVzdC10ZW5hbnQifQ\",\n  \"organization_domains\": [\n    {\n      \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n      \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n      \"domain\": \"acme.com\",\n      \"status\": \"pending\",\n      \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n      \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\"\n    },\n    {\n      \"id\": \"ord_zW1UHetvkBWSWdCDe8DWq7\",\n      \"org_id\": \"org_nW1UHutvkVWSWdCG\",\n      \"domain\": \"roadrunner.com\",\n      \"status\": \"failed\",\n      \"verification_txt\": \"dove_text=bcxzpiujnlewp-23849jdkfjzxcfpiawer\",\n      \"verification_host\": \"_ss-verification.org_nW1UHutvkVWSWdCG.acme.com\"\n    }\n  ]\n}",
+        "body": "{\n  \"next\": \"eyJpZCI6Im9yZF96VzFVSGV0dmtCV1NXZENEZThEV3E3IiwidGVuYW50IjoidGVzdC10ZW5hbnQifQ\",\n  \"organization_domains\": [\n    {\n      \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n      \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n      \"domain\": \"acme.com\",\n      \"status\": \"pending\",\n      \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n      \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\",\n      \"use_for_organization_discovery\": true,\n      \"identity_provider_association\": \"associated\"\n    },\n    {\n      \"id\": \"ord_zW1UHetvkBWSWdCDe8DWq7\",\n      \"org_id\": \"org_nW1UHutvkVWSWdCG\",\n      \"domain\": \"roadrunner.com\",\n      \"status\": \"failed\",\n      \"verification_txt\": \"dove_text=bcxzpiujnlewp-23849jdkfjzxcfpiawer\",\n      \"verification_host\": \"_ss-verification.org_nW1UHutvkVWSWdCG.acme.com\",\n      \"use_for_organization_discovery\": true,\n      \"identity_provider_association\": \"associated\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -224,7 +224,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n  \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n  \"domain\": \"acme.com\",\n  \"status\": \"pending\",\n  \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n  \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\"\n}",
+        "body": "{\n  \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n  \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n  \"domain\": \"acme.com\",\n  \"status\": \"pending\",\n  \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n  \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\",\n  \"use_for_organization_discovery\": true,\n  \"identity_provider_association\": \"associated\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -260,7 +260,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n  \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n  \"domain\": \"acme.com\",\n  \"status\": \"pending\",\n  \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n  \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\"\n}",
+        "body": "{\n  \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n  \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n  \"domain\": \"acme.com\",\n  \"status\": \"pending\",\n  \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n  \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\",\n  \"use_for_organization_discovery\": true,\n  \"identity_provider_association\": \"associated\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -302,6 +302,42 @@
         }
       },
       "uuid": "1719d730-6a86-4223-9c47-2370c25ba66e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "5e3a8ccb-4a86-40d7-8a9e-e225b8eb9795",
+      "name": "Update a domain - updateOrgDomainResponseExample",
+      "request": {
+        "urlPathTemplate": "/domains/{domain_id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "domain_id": {
+            "equalTo": "domain_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n  \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n  \"domain\": \"acme.com\",\n  \"status\": \"verified\",\n  \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n  \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\",\n  \"use_for_organization_discovery\": true,\n  \"identity_provider_association\": \"associated\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5e3a8ccb-4a86-40d7-8a9e-e225b8eb9795",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -907,7 +943,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"organization\": {\n    \"can_set_show_as_button\": true,\n    \"can_set_assign_membership_on_login\": false\n  },\n  \"strategies\": {\n    \"adfs\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ]\n    },\n    \"googleapps\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ]\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"provisioning\",\n        \"universal_logout\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    },\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ]\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"provisioning\",\n        \"universal_logout\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ]\n    }\n  }\n}",
+        "body": "{\n  \"organization\": {\n    \"can_set_show_as_button\": true,\n    \"can_set_assign_membership_on_login\": false\n  },\n  \"strategies\": {\n    \"adfs\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"user_attributes\": {\n        \"email\": {\n          \"label\": \"Email\",\n          \"description\": \"Email of the user\",\n          \"is_required\": true,\n          \"sso_field\": [\n            \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\"\n          ]\n        },\n        \"given_name\": {\n          \"label\": \"Given name\",\n          \"description\": \"First name of the user\",\n          \"is_required\": false,\n          \"sso_field\": [\n            \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname\",\n            \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name\"\n          ]\n        }\n      }\n    },\n    \"googleapps\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"user_attributes\": {\n        \"key\": {\n          \"is_required\": true\n        }\n      }\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"user_attributes\": {\n        \"email\": {\n          \"label\": \"Email\",\n          \"description\": \"Email of the user\",\n          \"is_required\": true,\n          \"sso_field\": [\n            \"email\"\n          ],\n          \"provisioning_field\": \"emails[primary eq true].value\"\n        },\n        \"given_name\": {\n          \"label\": \"Given name\",\n          \"description\": \"First name of the user\",\n          \"is_required\": false,\n          \"sso_field\": [\n            \"given_name\"\n          ],\n          \"provisioning_field\": \"name.givenName\"\n        },\n        \"user_id\": {\n          \"label\": \"User ID\",\n          \"description\": \"User ID\",\n          \"is_required\": true,\n          \"provisioning_field\": \"externalId\"\n        }\n      },\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"provisioning\",\n        \"universal_logout\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"user_attributes\": {\n        \"email\": {\n          \"label\": \"Email\",\n          \"description\": \"Email of the user\",\n          \"is_required\": true,\n          \"sso_field\": [\n            \"email\"\n          ],\n          \"provisioning_field\": \"emails.^[primary==true].value\"\n        },\n        \"user_id\": {\n          \"label\": \"User ID\",\n          \"description\": \"User ID\",\n          \"is_required\": true,\n          \"provisioning_field\": \"externalId\"\n        }\n      },\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    },\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"user_attributes\": {\n        \"email\": {\n          \"label\": \"Email\",\n          \"description\": \"Email of the user\",\n          \"is_required\": true,\n          \"sso_field\": [\n            \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\"\n          ]\n        }\n      }\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"provisioning\",\n        \"universal_logout\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"user_attributes\": {\n        \"email\": {\n          \"label\": \"Email\",\n          \"description\": \"Email of the user\",\n          \"is_required\": true,\n          \"sso_field\": [\n            \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\"\n          ],\n          \"provisioning_field\": \"emails[primary eq true].value\"\n        },\n        \"user_id\": {\n          \"label\": \"User ID\",\n          \"description\": \"User ID\",\n          \"is_required\": true,\n          \"provisioning_field\": \"externalId\"\n        }\n      },\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"provisioning\"\n      ],\n      \"provisioning_methods\": [\n        \"scim\"\n      ],\n      \"user_attributes\": {\n        \"email\": {\n          \"label\": \"Email\",\n          \"description\": \"Email of the user\",\n          \"is_required\": true,\n          \"sso_field\": [\n            \"email\"\n          ],\n          \"provisioning_field\": \"emails[primary eq true].value\"\n        },\n        \"given_name\": {\n          \"label\": \"Given name\",\n          \"description\": \"First name of the user\",\n          \"is_required\": false,\n          \"sso_field\": [\n            \"givenName\"\n          ],\n          \"provisioning_field\": \"name.givenName\"\n        },\n        \"user_id\": {\n          \"label\": \"User ID\",\n          \"description\": \"User ID\",\n          \"is_required\": true,\n          \"provisioning_field\": \"externalId\"\n        }\n      }\n    }\n  },\n  \"domain_aliases_config\": {\n    \"domain_verification\": \"optional\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -924,6 +960,88 @@
         }
       },
       "postServeActions": []
+    },
+    {
+      "id": "a101bf6f-1a1c-4d71-8707-ff94b6d1fc0e",
+      "name": "Get Identity Provider setup instructions - getIdentityProviderInstructionsResponseExample",
+      "request": {
+        "urlPathTemplate": "/config/identity-provider-instructions/{strategy}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "strategy": {
+            "equalTo": "adfs"
+          }
+        },
+        "queryParameters": {
+          "locale": {
+            "equalTo": "en"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"base_url\": \"https://cdn.auth0.com/my-org/instructions\",\n  \"tenant\": \"acme\",\n  \"tenant_friendly_name\": \"Acme Inc.\",\n  \"version_info\": {\n    \"version\": \"1\",\n    \"lifecycle_status\": \"latest\"\n  },\n  \"pages\": [\n    {\n      \"key\": \"waad-create-application\",\n      \"title\": \"Create Application\",\n      \"entry_condition\": \"if_mapping_present\",\n      \"exit_condition\": \"connection_exists\",\n      \"contents\": [\n        {\n          \"key\": \"waad-create-application-1\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"To connect your Entra ID tenant as an identity provider, you must create an OIDC application.\\n\\nNavigate to **App Registration**. Then, select **New Registration**.\\n\\n![New Registration Image](/img/identity-provider-creation/waad/create-application/1.svg)\\n\\nEnter a **name for the application**. Under **Redirect URIs**, select **Web** and add the **Callback URL** in the URI field.\"\n          }\n        },\n        {\n          \"key\": \"waad-create-application-2\",\n          \"type\": \"callback_url_component\"\n        },\n        {\n          \"key\": \"waad-create-application-3\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"Select **Register**. Copy your **Application (client) ID**. Under **Manage**, select **Certificates & secrets**, then **New client secret**, and copy the client secret **Value**. You will use both in the next step to configure your connection.\"\n          }\n        }\n      ]\n    },\n    {\n      \"key\": \"waad-configure-connection\",\n      \"title\": \"Configure Connection\",\n      \"entry_condition\": \"if_mapping_present\",\n      \"exit_condition\": \"connection_exists\",\n      \"contents\": [\n        {\n          \"key\": \"waad-configure-connection-1\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"Establish a connection between your identity provider and {{companyName}}\"\n          }\n        },\n        {\n          \"key\": \"waad-configure-connection-2\",\n          \"type\": \"waad_configure_connection_component\"\n        }\n      ]\n    },\n    {\n      \"key\": \"waad-claims-mapping\",\n      \"title\": \"Claims Mapping\",\n      \"entry_condition\": \"if_mapping_present\",\n      \"exit_condition\": \"connection_exists\",\n      \"contents\": [\n        {\n          \"key\": \"waad-claims-mapping-1\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"Claims mapping ensures that the correct user attributes are applied from the identity provider to the service provider.\\n\\nConfigure your Entra ID application to output the attributes listed below.\"\n          }\n        },\n        {\n          \"key\": \"waad-claims-mapping-2\",\n          \"type\": \"attribute_mapping_list_component\"\n        }\n      ]\n    },\n    {\n      \"key\": \"waad-assign-access\",\n      \"title\": \"Assign Access\",\n      \"entry_condition\": \"if_mapping_present\",\n      \"exit_condition\": \"connection_exists\",\n      \"contents\": [\n        {\n          \"key\": \"waad-assign-access-1\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"Grant users or groups access to {{companyName}}.\"\n          }\n        },\n        {\n          \"key\": \"waad-assign-access-2\",\n          \"type\": \"tabs_component\",\n          \"tabs_component\": {\n            \"tabs\": [\n              {\n                \"title\": \"Specific Users or Groups\",\n                \"contents\": [\n                  {\n                    \"key\": \"waad-assign-access-specific-1\",\n                    \"type\": \"markdown_component\",\n                    \"markdown_component\": {\n                      \"text\": \"Make sure the **Assignment required?** toggle is set to **Yes** on the application's **Properties** page to enforce the assignments.\\n\\nNavigate to **Enterprise applications** and select the application you created. Under **Manage**, select **Users and groups**, then **Add user/group**.\\n\\n![Add Users/Groups Image](/img/identity-provider-creation/waad/assign-access/specific-users-or-groups/1.svg)\"\n                    }\n                  }\n                ]\n              },\n              {\n                \"title\": \"All Users\",\n                \"contents\": [\n                  {\n                    \"key\": \"waad-assign-access-all-1\",\n                    \"type\": \"markdown_component\",\n                    \"markdown_component\": {\n                      \"text\": \"By default, new applications are configured to allow all users to sign in without individual assignment. To enable this for an **existing application**, navigate to **Enterprise applications**, select your application, and under **Manage** select **Properties**.\\n\\nFor **Assignment required?**, set the toggle to **No**, then **Save**.\\n\\n![Assignment Required Image](/img/identity-provider-creation/waad/assign-access/all-users/1.svg)\"\n                    }\n                  }\n                ]\n              }\n            ],\n            \"default_tab\": 0\n          }\n        }\n      ]\n    },\n    {\n      \"key\": \"waad-test-connection\",\n      \"title\": \"Test SSO\",\n      \"entry_condition\": \"if_mapping_present\",\n      \"exit_condition\": \"connection_testing_suggested\",\n      \"contents\": [\n        {\n          \"key\": \"waad-test-connection-1\",\n          \"type\": \"test_connection_component\"\n        }\n      ]\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a101bf6f-1a1c-4d71-8707-ff94b6d1fc0e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "7cdc74d8-3430-4db6-b8b5-f64e1c596367",
+      "name": "Get Identity Provider provisioning instructions - getIdentityProviderProvisioningInstructionsResponseExample",
+      "request": {
+        "urlPathTemplate": "/config/identity-provider-provisioning-instructions/{strategy}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "strategy": {
+            "equalTo": "adfs"
+          }
+        },
+        "queryParameters": {
+          "locale": {
+            "equalTo": "en"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"base_url\": \"https://cdn.auth0.com/my-org/instructions\",\n  \"tenant\": \"acme\",\n  \"tenant_friendly_name\": \"Acme Inc.\",\n  \"version_info\": {\n    \"version\": \"1\",\n    \"lifecycle_status\": \"latest\"\n  },\n  \"pages\": [\n    {\n      \"key\": \"okta-create-application\",\n      \"title\": \"Create Application\",\n      \"entry_condition\": \"if_group_provisioning_enabled\",\n      \"exit_condition\": \"token_generation_suggested\",\n      \"contents\": [\n        {\n          \"key\": \"okta-create-application-1\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"To provision users to {{companyName}}, you must create a SWA application.\\n\\nRegister a second application in the Okta portal by selecting **Applications > Applications**, and **Create App Integration**.\\n\\n![Create App](/img/okta/create-scim-application/2.svg)\\n\\nGo to the **General** tab and select **Edit** in the *App Settings* section. For **Provisioning**, select **SCIM**. Then, **Save**.\"\n          }\n        },\n        {\n          \"key\": \"okta-create-application-2\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"Ensure that the same users and groups assigned to the SSO connection are also assigned to this SWA application to prevent login failures caused by missing attribute mappings.\",\n            \"variant\": \"notice\"\n          }\n        }\n      ]\n    },\n    {\n      \"key\": \"okta-configure-scim\",\n      \"title\": \"Configure SCIM\",\n      \"entry_condition\": \"if_group_provisioning_enabled\",\n      \"exit_condition\": \"token_generation_suggested\",\n      \"contents\": [\n        {\n          \"key\": \"okta-configure-scim-1\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"Configure SCIM to provision users to {{companyName}}.\\n\\nGo to the **Provisioning** tab and select **Edit** in the **SCIM Connection** section. Enter the **SCIM Endpoint URL** in the **SCIM connector base URL** field.\"\n          }\n        },\n        {\n          \"key\": \"okta-configure-scim-2\",\n          \"type\": \"scim_endpoint_url_component\"\n        }\n      ]\n    },\n    {\n      \"key\": \"okta-mapping\",\n      \"title\": \"SCIM Mapping\",\n      \"entry_condition\": \"if_group_provisioning_enabled\",\n      \"exit_condition\": \"token_generation_suggested\",\n      \"contents\": [\n        {\n          \"key\": \"okta-mapping-1\",\n          \"type\": \"markdown_component\",\n          \"markdown_component\": {\n            \"text\": \"SCIM mapping ensures that the correct user attributes are passed from the identity provider to the service provider.\\n\\nOn the **Provisioning** tab, go to **To App**. In the **Attribute Mappings** section, select **Go to Profile Editor**, then **Add Attribute**.\"\n          }\n        },\n        {\n          \"key\": \"okta-mapping-2\",\n          \"type\": \"okta_schema_urn_component\"\n        },\n        {\n          \"key\": \"okta-mapping-3\",\n          \"type\": \"attribute_mapping_list_component\"\n        }\n      ]\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7cdc74d8-3430-4db6-b8b5-f64e1c596367",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
     },
     {
       "id": "071dc861-6513-45ca-bbde-07ee67629ad7",
@@ -944,7 +1062,7 @@
       },
       "response": {
         "status": 202,
-        "body": "{\n  \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n  \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n  \"domain\": \"acme.com\",\n  \"status\": \"pending\",\n  \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n  \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\"\n}",
+        "body": "{\n  \"id\": \"ord_aW1UHetvkBWSWdCCe8DWq7\",\n  \"org_id\": \"org_zW1UHutvkVWSWdCC\",\n  \"domain\": \"acme.com\",\n  \"status\": \"pending\",\n  \"verification_txt\": \"dove_text=asdfpiujnlewp-23849jdkfjzxcfpiawer\",\n  \"verification_host\": \"_ss-verification.org_zW1UHutvkVWSWdCC.acme.com\",\n  \"use_for_organization_discovery\": true,\n  \"identity_provider_association\": \"associated\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1217,6 +1335,261 @@
       }
     },
     {
+      "id": "f8e6221c-af68-4ee7-846a-acee82b44c84",
+      "name": "Get a Directory Provisioning Configuration - getDirectoryProvisioningResponseExample",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/directory-provisioning",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"connection_id\": \"con_a1B2c3D4e5F6g7H8\",\n  \"connection_name\": \"google-workspace-acme\",\n  \"strategy\": \"google-apps\",\n  \"synchronize_automatically\": true,\n  \"status\": \"complete\",\n  \"created_at\": \"2026-08-01T10:15:30Z\",\n  \"updated_at\": \"2026-09-05T14:22:05Z\",\n  \"last_synchronization_at\": \"2026-09-07T02:00:00Z\",\n  \"last_synchronization_status\": \"completed\",\n  \"last_synchronization_error\": \"last_synchronization_error\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f8e6221c-af68-4ee7-846a-acee82b44c84",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a92d26ab-fcd7-4ef0-a8f8-14c9b84b2d34",
+      "name": "Start a Directory Provisioning consent flow - createDirectoryProvisioningResponseExample",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/directory-provisioning",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"provisioning_ticket_url\": \"https://example.us.auth0.com/example/p/google-apps/riTApCktTVt66JHy7phNi8kt\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a92d26ab-fcd7-4ef0-a8f8-14c9b84b2d34",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "79c28696-089d-4872-b16f-88fef79e1acd",
+      "name": "Delete a Directory Provisioning Configuration - default",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/directory-provisioning",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "79c28696-089d-4872-b16f-88fef79e1acd",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "af448d54-f8de-4b8c-9521-47b23be6ad90",
+      "name": "Update a Directory Provisioning Configuration - updateDirectoryProvisioningResponseExample",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/directory-provisioning",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"connection_id\": \"con_a1B2c3D4e5F6g7H8\",\n  \"connection_name\": \"google-workspace-acme\",\n  \"strategy\": \"google-apps\",\n  \"synchronize_automatically\": true,\n  \"status\": \"complete\",\n  \"created_at\": \"2026-08-01T10:15:30Z\",\n  \"updated_at\": \"2026-09-08T09:10:00Z\",\n  \"last_synchronization_at\": \"2026-09-07T02:00:00Z\",\n  \"last_synchronization_status\": \"completed\",\n  \"last_synchronization_error\": \"last_synchronization_error\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "af448d54-f8de-4b8c-9521-47b23be6ad90",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2167cd3f-8658-426a-9d2f-f18234804e73",
+      "name": "Verify a Directory Provisioning consent flow - verifyDirectoryProvisioningResponseExample",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/directory-provisioning/verify",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"status\": \"complete\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2167cd3f-8658-426a-9d2f-f18234804e73",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c610a680-b38f-4582-a5b4-8ff7a91f5659",
+      "name": "Start an Identity Provider test - createIdpTestResponseExample",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/tests",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"id\": \"cnt_2fAs4iAB2DX5CLQVPbCsuQ\",\n  \"status\": \"in_progress\",\n  \"created_at\": \"2025-04-11T20:11:45Z\",\n  \"expires_at\": \"2025-04-12T01:11:45Z\",\n  \"test_url\": \"https://example.us.auth0.com/try-connection?token=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb25uZWN0aW9uIjoib2lkYy10ZXN0LWNvbm5lY3Rpb24ifQ.c2lnbmF0dXJl\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c610a680-b38f-4582-a5b4-8ff7a91f5659",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c7069df9-fc13-4789-8fcd-6d2ee9c2b721",
+      "name": "Get an Identity Provider test - getIdpTestInProgressResponseExample",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/tests/{test_id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          },
+          "test_id": {
+            "equalTo": "test_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"cnt_2fAs4iAB2DX5CLQVPbCsuQ\",\n  \"status\": \"in_progress\",\n  \"created_at\": \"2025-04-11T20:11:45Z\",\n  \"expires_at\": \"2025-04-12T01:11:45Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c7069df9-fc13-4789-8fcd-6d2ee9c2b721",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "bcdcd71b-d2a7-4d9a-b4ab-22d5e5c95c46",
       "name": "List Provisioning SCIM tokens - listOrgDomainsResponseExample",
       "request": {
@@ -1277,6 +1650,45 @@
         }
       },
       "uuid": "1fc598f0-4985-4b9b-89cb-6ab5dc54325a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "4cb3c726-6600-49c0-931e-770db71dbffd",
+      "name": "Get a Provisioning SCIM token - getIdpProvisioningScimTokenResponseExample",
+      "request": {
+        "urlPathTemplate": "/identity-providers/{idp_id}/provisioning/scim-tokens/{idp_scim_token_id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "idp_id": {
+            "equalTo": "idp_id"
+          },
+          "idp_scim_token_id": {
+            "equalTo": "idp_scim_token_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"token_id\": \"tok_tuz8H9hWQ8LaCkdh\",\n  \"scopes\": [\n    \"scopes\"\n  ],\n  \"created_at\": \"2025-04-11T20:11:45Z\",\n  \"valid_until\": \"2025-04-11T20:26:45Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4cb3c726-6600-49c0-931e-770db71dbffd",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -1481,6 +1893,6 @@
     }
   ],
   "meta": {
-    "total": 40
+    "total": 51
   }
 }
