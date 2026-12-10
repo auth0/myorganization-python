@@ -3,8 +3,6 @@ name: Publish Release
 on:
   workflow_dispatch:
 
-### TODO: Replace instances of './.github/actions/' with reference to the `dx-sdk-actions` repo once it is made public.
-
 permissions:
   contents: write
   id-token: write # Required for trusted publishing to PyPI
