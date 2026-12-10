@@ -3,8 +3,6 @@ name: Publish Release
 on:
   workflow_dispatch:
 
-### TODO: Replace instances of './.github/actions/' with reference to the `dx-sdk-actions` repo once it is made public.
-
 permissions:
   contents: write
   id-token: write # Required for trusted publishing to PyPI
@@ -38,17 +36,17 @@ jobs:
 
       # Get the version from the branch name
       - id: get_version
-        uses: ./.github/actions/get-version
+        uses: auth0/sdk-actions/common/get-version@0a700ad53db5b362d58f547c7a73127e7ad85090 # v0.2.0
 
       # Get the prerelease flag from the branch name
       - id: get_prerelease
-        uses: ./.github/actions/get-prerelease
+        uses: auth0/sdk-actions/common/get-prerelease@0a700ad53db5b362d58f547c7a73127e7ad85090 # v0.2.0
         with:
           version: ${{ steps.get_version.outputs.version }}
 
       # Get the release notes
       - id: get_release_notes
-        uses: ./.github/actions/get-release-notes
+        uses: auth0/sdk-actions/common/get-release-notes@0a700ad53db5b362d58f547c7a73127e7ad85090 # v0.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: ${{ steps.get_version.outputs.version }}
@@ -56,7 +54,7 @@ jobs:
           repo_name: ${{ github.event.repository.name }}
 
       # Create a release for the tag
-      - uses: ./.github/actions/release-create
+      - uses: auth0/sdk-actions/common/release-create@0a700ad53db5b362d58f547c7a73127e7ad85090 # v0.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           name: ${{ steps.get_version.outputs.version }}
